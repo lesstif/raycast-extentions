@@ -22,6 +22,7 @@ let icons = [
     CommandIcon(file: "timezones", symbol: "globe", top: 0x4EA7E8, bottom: 0x2454AC),
     CommandIcon(file: "wifi", symbol: "wifi", top: 0x32BDDA, bottom: 0x146EAC),
     CommandIcon(file: "dictionaries", symbol: "text.book.closed", top: 0xEEA74D, bottom: 0xBD6425),
+    CommandIcon(file: "anki", symbol: "rectangle.stack.badge.plus", top: 0x62ACEE, bottom: 0x3263B8),
 ]
 
 guard CommandLine.arguments.count == 2, CommandLine.arguments[1].hasPrefix("/") else {

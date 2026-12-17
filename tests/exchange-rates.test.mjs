@@ -33,7 +33,7 @@ test("registers a separate command without replacing the currency converter", as
   assert.equal(manifest.commands.find(({ name }) => name === "browse-exchange-rates").mode, "view");
   assert.ok(manifest.commands.some(({ name }) => name === "convert-currency"));
   assert.deepEqual(CURRENCIES.map(({ code }) => code), ["USD", "EUR", "JPY", "CNY", "GBP"]);
-  assert.deepEqual(PERIODS.map(({ days }) => days), [30, 90, 365]);
+  assert.deepEqual(PERIODS.map(({ days }) => days), [7, 30, 90, 365]);
 });
 
 test("fetches one year of consistent ECB quotes with a holiday buffer", () => {
@@ -78,6 +78,18 @@ test("uses the publication date for the chart range, not today's date", () => {
   ]);
   assert.equal(trendPoints(snapshots, usd, 90).length, 3);
   assert.deepEqual(trendPoints([], usd, 30), []);
+});
+
+test("one-week charts include the boundary and preserve gaps between publications", () => {
+  const history = parseRates([
+    ...rows("2026-10-16", 1400),
+    ...rows("2026-10-19", 1450),
+    ...rows("2026-10-23", 1500),
+    ...rows("2026-10-26", 1560),
+  ]);
+  assert.deepEqual(trendPoints(history, CURRENCIES[0], 7).map(({ date }) => date), [
+    "2026-10-19", "2026-10-23", "2026-10-26",
+  ]);
 });
 
 test("quotes JPY per 100 yen and the other currencies per one unit", () => {

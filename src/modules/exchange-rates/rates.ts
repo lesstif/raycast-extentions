@@ -11,6 +11,7 @@ export const CURRENCIES = [
 export type CurrencyCode = (typeof CURRENCIES)[number]["code"];
 export type Currency = (typeof CURRENCIES)[number];
 export const PERIODS = [
+  { days: 7, label: "1 Week" },
   { days: 30, label: "1 Month" },
   { days: 90, label: "3 Months" },
   { days: 365, label: "1 Year" },

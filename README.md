@@ -10,10 +10,11 @@ You run setup once on each Mac, no matter how many modules there are.
 | --- | --- | --- | --- |
 | `audio` | Switch Audio Device | Select an attached device and switch output + input together. Devices in use are at the bottom. | `switchaudio-osx` |
 | `currency` | Convert Currency | Type an amount in the search bar: `1.3M`, `100k usd`, `$100k to krw`, `5000 won in usd`, `usd to krw`. Letters k/M/B/T, words like `million`, `bn`, and Korean units (`100만원`, `1억 5천만`, which mean KRW unless a currency is given) are understood. Copy, paste, or swap the result. | Network. Rates from [open.er-api.com](https://www.exchangerate-api.com) (free, daily), cached locally. |
-| `exchange-rates` | Browse Exchange Rates | Browse USD, EUR, JPY, CNY, and GBP prices in KRW with 1-month, 3-month, and 1-year trend charts. JPY is quoted per 100 yen. | Network. Free ECB daily reference rates via [Frankfurter](https://frankfurter.dev/), no API key. Saved rates work offline. |
+| `exchange-rates` | Browse Exchange Rates | Browse USD, EUR, JPY, CNY, and GBP prices in KRW with 1-week, 1-month, 3-month, and 1-year trend charts. JPY is quoted per 100 yen. | Network. Free ECB daily reference rates via [Frankfurter](https://frankfurter.dev/), no API key. Saved rates work offline. |
 | `timezones` | Convert Time Zones | Compare linked city times with calendar/clock pickers, country flags, `City(Timezone)` labels, business-hour faces, and a bottom delete button in Delete Cities view. | Offline. Uses the runtime's IANA time-zone data; no API key or extra packages. |
 | `wifi` | Switch Wi-Fi | Known networks in range: 5 GHz (and 6 GHz) first, then strongest signal; the current network is at the bottom. ↵ connects. On the current network, ↵ reconnects so macOS picks the strongest AP (for two APs with the same SSID). See [Wi-Fi notes](#wi-fi-notes). | Xcode Command Line Tools (builds `native/wifi-helper.swift`) |
 | `dictionaries` | Search Dictionaries | Type an English word or phrase, choose Cambridge / Oxford / Merriam-Webster / Collins / Dictionary.com (English–English) or Naver (English–Korean), then press Enter to open the browser. | Browser and internet access; no API key or extra packages. |
+| `anki` | Add Vocabulary to Anki | Add vocabulary, meanings, examples, and tags using your deck and note type's fields. Remembers the last successful deck and note type. | Anki Desktop running with the local AnkiConnect add-on. |
 
 Script Commands (bash, no build step) are in [`script-commands/`](script-commands/).
 
@@ -81,7 +82,7 @@ Rules:
 
 Each command has a separate 512 × 512 PNG: headphones for audio, a dollar/circular arrow for
 currency conversion, a chart for exchange rates, a globe/clock for time zones, Wi-Fi waves,
-and a book for dictionaries. The extension itself uses a tools icon.
+and a book for dictionaries, plus stacked cards for Anki. The extension itself uses a tools icon.
 The icons are bundled in `assets/` and require no downloads at runtime.
 To regenerate them on macOS, run `swift scripts/generate-command-icons.swift "$PWD"` from
 the repository root. Validate the manifest references and image sizes with `npm run test:icons`.
@@ -117,7 +118,7 @@ It is part of **Lesstif Tools**, alongside the existing Convert Currency command
 
 - Select USD (US dollar), EUR (euro), JPY (Japanese yen), CNY (Chinese yuan), or GBP (British pound).
 - The list and chart show **KRW per 1 foreign currency unit**, except **JPY per 100 yen**, following the usual Korean quote convention. The yen detail also shows the price of one yen.
-- Use the **Trend Period** dropdown for 1 Month (30 days), 3 Months (90 days), or 1 Year (365 days).
+- Use the **Trend Period** dropdown for 1 Week (7 days), 1 Month (30 days), 3 Months (90 days), or 1 Year (365 days).
 - The detail shows the latest published price and date, a trend chart, period high/low, period change, and change since the previous publication.
 - An upward chart means the foreign currency costs more won, not that KRW is strengthening.
 - Press **⌘C** to copy the selected exchange rate, or **⌘R** to refresh.
@@ -252,6 +253,69 @@ skipped/repeated local times, half-hour DST changes, working/non-working/sleepin
 In Raycast, manually check flags and labels, selecting a row and clicking the bottom **Delete City** button,
 all three views, face tooltips on saved cities and search results, search/add/replace, persistence, month navigation and date selection, clock editing, DST selection,
 cancel, copy, and resetting to the current time.
+
+## Add Vocabulary to Anki
+
+This command is part of **Lesstif Tools**. It adds notes to the active profile in
+**Anki Desktop**, not directly to AnkiWeb or a mobile app.
+
+### Setup
+
+1. Install [Anki Desktop](https://apps.ankiweb.net/) if needed.
+2. In Anki, open **Tools → Add-ons → Get Add-ons**, enter **`2055492159`**
+   ([AnkiConnect](https://ankiweb.net/shared/info/2055492159)), then restart Anki.
+   Use an add-on release compatible with your Anki version.
+3. Keep Anki running with your profile loaded. Create your vocabulary deck in Anki.
+4. Run `npm run dev` in this repository to register **Add Vocabulary to Anki**.
+
+The default connection is `http://127.0.0.1:8765/`. If you changed AnkiConnect's
+`webBindPort`, set **AnkiConnect Port** in this command's preferences (**⌘,**).
+If you configured `apiKey` in AnkiConnect, enter the same value in the password
+preference **AnkiConnect API Key**. No key is needed by default.
+Keep AnkiConnect bound to loopback; no public listener or CORS changes are needed.
+
+### Add a Word
+
+1. Open **Add Vocabulary to Anki**, optionally supplying a word or phrase as its
+   Raycast argument.
+2. Choose a **Deck** and **Note Type**. The command loads the actual field names
+   from Anki, including custom and localized note types. With **Basic**, put the
+   word in **Front** and its definition/translation and examples in **Back**.
+   Other note types show all their fields; cloze types require Anki's `{{c1::…}}`
+   syntax. The first field is required.
+3. Optionally enter tags separated by spaces or commas. Nested tags use `::`.
+4. Click **Add Vocabulary to Anki** (or **⌘↵**). A success toast confirms the save.
+   Fields clear for the next word; the deck, note type, and tags stay selected.
+   The last successfully used deck and note type are remembered across launches.
+5. **Show Last Added Note in Anki** opens that note in Anki's browser.
+
+The form accepts plain text, escapes HTML, and preserves line breaks. It does not
+fetch definitions or read the clipboard. Vocabulary is sent only to the local
+AnkiConnect port. Only the deck and note type are saved by this extension, not
+vocabulary, tags, or API request logs. Unsaved text stays in the open form after a
+failed save and while switching note types, but is not stored across launches.
+Anki creates cards according to the chosen note type's templates.
+
+Anki checks duplicates by the first field and note type across the collection;
+existing notes are never overwritten. A duplicate, invalid card, or locked editor
+shows Anki's error without clearing your text. If a request times out or loses its
+connection, check Anki before retrying, since the note may already have been saved.
+There are no automatic write retries. Normal Anki synchronization is separate.
+
+Use **⌘R** to reload decks and note types after changing them or switching profiles
+in Anki. If connection fails, verify that Anki is running, a profile is open, the
+add-on is enabled, and the port/API key match. Close any blocking dialogs in Anki.
+
+### Validation
+
+Run `npm run test:anki`, `npm run test:icons`, `npm run typecheck`, and `npm run build`.
+The command uses AnkiConnect's supported version-6 API for compatibility with
+older installations as well as current releases
+([API reference](https://git.sr.ht/~foosoft/anki-connect/tree/master/API_LEGACY.md)).
+Automated tests use a local fixture server and mocked Raycast callbacks, not your
+Anki collection. In Raycast, manually check saving a Basic and custom note, tags,
+duplicate rejection, reopening the command, viewing the last note, and recovery
+after quitting/restarting Anki.
 
 ## Search Dictionaries
 

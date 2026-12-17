@@ -60,7 +60,7 @@
       "icon": "exchange-rates-icon.png",
       "title": "Browse Exchange Rates",
       "subtitle": "Currency · KRW",
-      "description": "Browse USD, EUR, JPY, CNY, and GBP prices in Korean won with daily reference rates and 1-month, 3-month, or 1-year trend charts.",
+      "description": "Browse USD, EUR, JPY, CNY, and GBP prices in Korean won with daily reference rates and 1-week, 1-month, 3-month, or 1-year trend charts.",
       "mode": "view"
     },
     {
@@ -131,6 +131,39 @@
       "subtitle": "Dictionaries",
       "description": "Look up an English word or phrase in Cambridge, Oxford, Merriam-Webster, Collins, Dictionary.com, or Naver English Dictionary.",
       "mode": "view"
+    },
+    {
+      "name": "add-anki-vocabulary",
+      "icon": "anki-icon.png",
+      "title": "Add Vocabulary to Anki",
+      "subtitle": "Anki Desktop",
+      "description": "Add a word or phrase, meaning, examples, and tags to an Anki Desktop deck through the local AnkiConnect add-on.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "word",
+          "type": "text",
+          "placeholder": "Word or phrase",
+          "required": false
+        }
+      ],
+      "preferences": [
+        {
+          "name": "port",
+          "title": "AnkiConnect Port",
+          "description": "Local AnkiConnect port (webBindPort). Requests only go to 127.0.0.1.",
+          "type": "textfield",
+          "required": false,
+          "default": "8765"
+        },
+        {
+          "name": "apiKey",
+          "title": "AnkiConnect API Key",
+          "description": "Only needed if apiKey is configured in the AnkiConnect add-on.",
+          "type": "password",
+          "required": false
+        }
+      ]
     }
   ],
   "dependencies": {
@@ -146,6 +179,7 @@
     "build": "ray build -e dist",
     "typecheck": "tsc --noEmit",
     "test:dictionaries": "node --experimental-strip-types --test tests/dictionaries.test.mjs",
+    "test:anki": "node --experimental-strip-types --test tests/anki.test.mjs tests/anki-ui.test.mjs",
     "test:exchange-rates": "node --experimental-strip-types --test tests/exchange-rates.test.mjs",
     "test:timezones": "node --experimental-strip-types --test tests/timezones.test.mjs tests/timezones-ui.test.mjs",
     "test:icons": "node --test tests/icons.test.mjs"
