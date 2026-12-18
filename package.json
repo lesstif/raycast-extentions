@@ -172,6 +172,22 @@
       "subtitle": "Dictation",
       "description": "Kill corespeechd and assistantd when Dictation stops working. macOS starts them again automatically.",
       "mode": "no-view"
+    },
+    {
+      "name": "search-maps",
+      "icon": "maps-icon.png",
+      "title": "Search Maps",
+      "subtitle": "Maps",
+      "description": "Look up a place or address in Naver Map, Google Maps, or Kakao Map in the browser.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "query",
+          "type": "text",
+          "placeholder": "Place or address",
+          "required": false
+        }
+      ]
     }
   ],
   "dependencies": {
@@ -190,6 +206,7 @@
     "test:dictionaries": "node --experimental-strip-types --test tests/dictionaries.test.mjs",
     "test:anki": "node --experimental-strip-types --test tests/anki.test.mjs tests/anki-ui.test.mjs",
     "test:exchange-rates": "node --experimental-strip-types --test tests/exchange-rates.test.mjs",
+    "test:maps": "node --experimental-strip-types --test tests/maps.test.mjs",
     "test:timezones": "node --experimental-strip-types --test tests/timezones.test.mjs tests/timezones-ui.test.mjs",
     "test:icons": "node --test tests/icons.test.mjs"
   }
