@@ -13,6 +13,7 @@ test("each command has its own purpose-specific icon", async () => {
     "switch-wifi": "wifi-icon.png",
     "search-dictionaries": "dictionaries-icon.png",
     "add-anki-vocabulary": "anki-icon.png",
+    "kill-dictation-processes": "dictation-icon.png",
   };
   assert.equal(manifest.icon, "tools-icon.png");
   assert.deepEqual(Object.fromEntries(manifest.commands.map(({ name, icon }) => [name, icon])), expected);

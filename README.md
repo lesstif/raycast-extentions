@@ -15,6 +15,7 @@ You run setup once on each Mac, no matter how many modules there are.
 | `wifi` | Switch Wi-Fi | Known networks in range: 5 GHz (and 6 GHz) first, then strongest signal; the current network is at the bottom. ↵ connects. On the current network, ↵ reconnects so macOS picks the strongest AP (for two APs with the same SSID). See [Wi-Fi notes](#wi-fi-notes). | Xcode Command Line Tools (builds `native/wifi-helper.swift`) |
 | `dictionaries` | Search Dictionaries | Type an English word or phrase, choose Cambridge / Oxford / Merriam-Webster / Collins / Dictionary.com (English–English) or Naver (English–Korean), then press Enter to open the browser. | Browser and internet access; no API key or extra packages. |
 | `anki` | Add Vocabulary to Anki | Add vocabulary, meanings, examples, and tags using your deck and note type's fields. Remembers the last successful deck and note type. | Anki Desktop running with the local AnkiConnect add-on. |
+| `dictation` | Kill Dictation Processes | Kill `corespeechd` and `assistantd` when Dictation stops working. macOS starts them again automatically; the result shows in a HUD. | Nothing. Uses `/usr/bin/killall`, no admin password. |
 
 Script Commands (bash, no build step) are in [`script-commands/`](script-commands/).
 
@@ -82,7 +83,8 @@ Rules:
 
 Each command has a separate 512 × 512 PNG: headphones for audio, a dollar/circular arrow for
 currency conversion, a chart for exchange rates, a globe/clock for time zones, Wi-Fi waves,
-and a book for dictionaries, plus stacked cards for Anki. The extension itself uses a tools icon.
+and a book for dictionaries, plus stacked cards for Anki and a crossed-out microphone
+for dictation. The extension itself uses a tools icon.
 The icons are bundled in `assets/` and require no downloads at runtime.
 To regenerate them on macOS, run `swift scripts/generate-command-icons.swift "$PWD"` from
 the repository root. Validate the manifest references and image sizes with `npm run test:icons`.

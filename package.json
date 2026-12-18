@@ -164,6 +164,14 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "kill-dictation-processes",
+      "icon": "dictation-icon.png",
+      "title": "Kill Dictation Processes",
+      "subtitle": "Dictation",
+      "description": "Kill corespeechd and assistantd when Dictation stops working. macOS starts them again automatically.",
+      "mode": "no-view"
     }
   ],
   "dependencies": {
@@ -178,6 +186,7 @@
     "dev": "ray develop",
     "build": "ray build -e dist",
     "typecheck": "tsc --noEmit",
+    "test:dictation": "node --experimental-strip-types --test tests/dictation.test.mjs",
     "test:dictionaries": "node --experimental-strip-types --test tests/dictionaries.test.mjs",
     "test:anki": "node --experimental-strip-types --test tests/anki.test.mjs tests/anki-ui.test.mjs",
     "test:exchange-rates": "node --experimental-strip-types --test tests/exchange-rates.test.mjs",
